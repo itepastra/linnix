@@ -24,5 +24,14 @@
     hashedPassword = "$y$j9T$GrfUUvX8DcAZYA48C.TNm0$wnEMdcpqBPzdFkDGTo7zRPsLnjuMVJfbJYBCZD0DBq1";
   };
 
+  services = {
+    openssh = {
+      enable = true;
+      settings.PasswordAuthentication = false;
+      settings.KbdInteractiveAuthentication = false;
+      openFirewall = true;
+    };
+  };
+
   system.stateVersion = "26.05";
 }
