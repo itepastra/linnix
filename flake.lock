@@ -20,6 +20,22 @@
         "type": "github"
       }
     },
+    "fluent-icon-theme-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1788110308,
+        "narHash": "sha256-rodsZX3SK1CUVlpaXNv4uPDSZkFYgce4OUVAjxULt4E=",
+        "owner": "vinceliuice",
+        "repo": "Fluent-icon-theme",
+        "rev": "c8a244f571ef8fb47812bdc9dbce76546cedce69",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vinceliuice",
+        "repo": "Fluent-icon-theme",
+        "type": "github"
+      }
+    },
     "fluent-kde": {
       "flake": false,
       "locked": {
@@ -71,6 +87,7 @@
     "root": {
       "inputs": {
         "disko": "disko",
+        "fluent-icon-theme-src": "fluent-icon-theme-src",
         "fluent-kde": "fluent-kde",
         "mac-style-plymouth": "mac-style-plymouth",
         "nixpkgs": "nixpkgs"

@@ -5,6 +5,11 @@
 }:
 let
   fluent-kde = pkgs.callPackage ./fluent-kde.nix { src = inputs.fluent-kde; };
+  fluent-cursors = pkgs.runCommand "fluent-cursors" { src = inputs.fluent-icon-theme-src; } ''
+    mkdir -p $out/share/icons
+    cp -r $src/cursors/dist $out/share/icons/Fluent-cursors
+    cp -r $src/cursors/dist-dark $out/share/icons/Fluent-dark-cursors
+  '';
 in
 {
   # ── Desktop ────────────────────────────────────────────────────────────
@@ -18,6 +23,7 @@ in
     with pkgs;
     [
       fluent-kde
+      fluent-cursors
       # GTK side of the theme + icons
       fluent-gtk-theme
       fluent-icon-theme
@@ -29,37 +35,37 @@ in
     ]
   );
 
-  # Make GTK apps follow the theme (GTK3/4 defaults + dconf for libadwaita/GTK4)
+  # GTK: the adaptive "Fluent" theme ships both light and dark CSS, and
+  # Plasma's GTK sync (kde-gtk-config) picks light/dark to match the global
+  # theme. Nothing here may pin dark (no GTK_THEME, no prefer-dark).
   programs.dconf.enable = true;
   programs.dconf.profiles.user.databases = [
     {
       settings."org/gnome/desktop/interface" = {
-        gtk-theme = "Fluent-Dark";
-        icon-theme = "Fluent-dark";
-        color-scheme = "prefer-dark";
+        gtk-theme = "Fluent";
+        icon-theme = "Fluent";
       };
     }
   ];
   environment.etc."xdg/gtk-3.0/settings.ini".text = ''
     [Settings]
-    gtk-theme-name=Fluent-Dark
-    gtk-icon-theme-name=Fluent-dark
-    gtk-application-prefer-dark-theme=1
+    gtk-theme-name=Fluent
+    gtk-icon-theme-name=Fluent
   '';
   environment.etc."xdg/gtk-4.0/settings.ini".text = ''
     [Settings]
-    gtk-theme-name=Fluent-Dark
-    gtk-icon-theme-name=Fluent-dark
-    gtk-application-prefer-dark-theme=1
+    gtk-theme-name=Fluent
+    gtk-icon-theme-name=Fluent
   '';
-  # libadwaita/GTK4 ignores themes unless pointed at the theme's gtk-4.0 css
-  environment.sessionVariables.GTK_THEME = "Fluent-Dark";
 
-  # System-wide Plasma defaults (users can still override)
+  # Plasma global theme: light/dark switching. The values below are the
+  # first-login defaults (dark); Plasma rewrites them when the theme switches.
   environment.etc."xdg/Kvantum/kvantum.kvconfig".text = "[General]\ntheme=Fluent\n";
   environment.etc."xdg/kdeglobals".text = ''
     [KDE]
     LookAndFeelPackage=com.github.vinceliuice.Fluent-dark
+    DefaultLightLookAndFeel=com.github.vinceliuice.Fluent-light
+    DefaultDarkLookAndFeel=com.github.vinceliuice.Fluent-dark
     widgetStyle=kvantum-dark
     AnimationDurationFactor=0.5
     [General]
@@ -67,8 +73,7 @@ in
     [Icons]
     Theme=Fluent-dark
   '';
-  # Plasma shell theme (panel, start menu, popups) comes from plasmarc,
-  # not from the colour scheme
+  # Plasma shell theme (panel, start menu, popups) comes from plasmarc
   environment.etc."xdg/plasmarc".text = ''
     [Theme]
     name=Fluent-dark
@@ -77,6 +82,10 @@ in
     [org.kde.kdecoration2]
     library=org.kde.kwin.aurorae
     theme=__aurorae__svg__Fluent-dark
+  '';
+  environment.etc."xdg/kcminputrc".text = ''
+    [Mouse]
+    cursorTheme=Fluent-dark-cursors
   '';
 
 }
