@@ -25,6 +25,8 @@
     hashedPassword = "$y$j9T$GrfUUvX8DcAZYA48C.TNm0$wnEMdcpqBPzdFkDGTo7zRPsLnjuMVJfbJYBCZD0DBq1";
   };
 
+  networking.hostName = "linnix";
+
   services = {
     openssh = {
       enable = true;
