@@ -5,12 +5,23 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-  };
-  outputs = { self, nixpkgs, ... }: {
-    nixosConfigurations = {
-      linnix = nixpkgs.lib.nixosSystem {
-        modules = [ ./linnix/configuration.nix ];
+    disko = {
+      url = "github:nix-community/disko";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
       };
     };
   };
+  outputs =
+    { self, nixpkgs, ... }@inputs:
+    {
+      nixosConfigurations = {
+        linnix = nixpkgs.lib.nixosSystem {
+          specialArgs = {
+            inherit inputs;
+          };
+          modules = [ ./linnix/configuration.nix ];
+        };
+      };
+    };
 }
