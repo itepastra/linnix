@@ -60,9 +60,22 @@ in
   environment.etc."xdg/kdeglobals".text = ''
     [KDE]
     LookAndFeelPackage=com.github.vinceliuice.Fluent-dark
-    widgetStyle=kvantum
+    widgetStyle=kvantum-dark
     [General]
     ColorScheme=FluentDark
+    [Icons]
+    Theme=Fluent-dark
+  '';
+  # Plasma shell theme (panel, start menu, popups) comes from plasmarc,
+  # not from the colour scheme
+  environment.etc."xdg/plasmarc".text = ''
+    [Theme]
+    name=Fluent-dark
+  '';
+  environment.etc."xdg/kwinrc".text = ''
+    [org.kde.kdecoration2]
+    library=org.kde.kwin.aurorae
+    theme=__aurorae__svg__Fluent-dark
   '';
 
 }
