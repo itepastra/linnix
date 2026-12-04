@@ -23,7 +23,7 @@ in
       fluent-icon-theme
       kdePackages.qtstyleplugin-kvantum
 
-      libreoffice-qt6-fresh
+      libreoffice-qt
       hunspell
       hunspellDicts.nl_nl
     ]
