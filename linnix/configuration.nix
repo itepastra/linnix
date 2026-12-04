@@ -1,11 +1,18 @@
-{ pkgs, lib, inputs, ... }:
+{
+  pkgs,
+  lib,
+  inputs,
+  ...
+}:
 let
   fluent-kde = pkgs.callPackage ./fluent-kde.nix { src = inputs.fluent-kde; };
   chromeDesktop = "google-chrome.desktop";
-in {
+in
+{
   imports = [
     ./hardware-configuration.nix
     ./disk-config.nix
+    ./boot.nix
   ];
   # ── Users ──────────────────────────────────────────────────────────────
   users.users.noa = {
@@ -23,29 +30,34 @@ in {
     wayland.enable = true;
   };
 
-  environment.systemPackages = (with pkgs; [
-    fluent-kde
-    # GTK side of the theme + icons
-    fluent-gtk-theme
-    fluent-icon-theme
-    kdePackages.qtstyleplugin-kvantum
-    kdePackages.discover
+  environment.systemPackages = (
+    with pkgs;
+    [
+      fluent-kde
+      # GTK side of the theme + icons
+      fluent-gtk-theme
+      fluent-icon-theme
+      kdePackages.qtstyleplugin-kvantum
+      kdePackages.discover
 
-    google-chrome
-    libreoffice-qt6-fresh
-    hunspell
-    hunspellDicts.nl_nl
-  ]);
+      google-chrome
+      libreoffice-qt6-fresh
+      hunspell
+      hunspellDicts.nl_nl
+    ]
+  );
 
   # Make GTK apps follow the theme (GTK3/4 defaults + dconf for libadwaita/GTK4)
   programs.dconf.enable = true;
-  programs.dconf.profiles.user.databases = [{
-    settings."org/gnome/desktop/interface" = {
-      gtk-theme = "Fluent-Dark";
-      icon-theme = "Fluent-dark";
-      color-scheme = "prefer-dark";
-    };
-  }];
+  programs.dconf.profiles.user.databases = [
+    {
+      settings."org/gnome/desktop/interface" = {
+        gtk-theme = "Fluent-Dark";
+        icon-theme = "Fluent-dark";
+        color-scheme = "prefer-dark";
+      };
+    }
+  ];
   environment.etc."xdg/gtk-3.0/settings.ini".text = ''
     [Settings]
     gtk-theme-name=Fluent-Dark
@@ -72,8 +84,7 @@ in {
   '';
 
   # ── Chrome: default and only browser ──────────────────────────────────
-  nixpkgs.config.allowUnfreePredicate = pkg:
-    builtins.elem (lib.getName pkg) [ "google-chrome" ];
+  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "google-chrome" ];
 
   xdg.mime.defaultApplications = {
     "text/html" = chromeDesktop;
@@ -118,5 +129,4 @@ in {
   '';
 
   system.stateVersion = "26.05";
->>>>>>> 691095a (stuff)
 }
