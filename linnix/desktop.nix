@@ -67,7 +67,6 @@ in
     DefaultLightLookAndFeel=com.github.vinceliuice.Fluent-light
     DefaultDarkLookAndFeel=com.github.vinceliuice.Fluent-dark
     widgetStyle=kvantum-dark
-    AnimationDurationFactor=0.5
     [General]
     ColorScheme=FluentDark
     [Icons]
