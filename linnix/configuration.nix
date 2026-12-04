@@ -8,6 +8,7 @@
     ./chrome.nix
     ./flatpak.nix
     ./security.nix
+    ./performance.nix
   ];
 
   # ── Users ──────────────────────────────────────────────────────────────

@@ -61,6 +61,7 @@ in
     [KDE]
     LookAndFeelPackage=com.github.vinceliuice.Fluent-dark
     widgetStyle=kvantum-dark
+    AnimationDurationFactor=0.5
     [General]
     ColorScheme=FluentDark
     [Icons]
