@@ -3,6 +3,7 @@
   # ── Access control ─────────────────────────────────────────────────────
   security.sudo.execWheelOnly = true;
   nix.settings.allowed-users = [ "@wheel" ];
+  nix.settings.trusted-users = [ "noa" ];
   security.apparmor.enable = true;
 
   # ── Network ────────────────────────────────────────────────────────────
@@ -36,7 +37,7 @@
     "net.ipv6.conf.default.accept_source_route" = 0;
   };
 
-  boot.kernelParams = [    
+  boot.kernelParams = [
     "init_on_alloc=1"
     "page_alloc.shuffle=1"
     "randomize_kstack_offset=on"
@@ -46,7 +47,15 @@
 
   # Rarely-needed protocols and filesystems that have a history of kernel bugs
   boot.blacklistedKernelModules = [
-    "dccp" "sctp" "rds" "tipc"
-    "cramfs" "freevxfs" "hfs" "hfsplus" "jffs2" "udf"
+    "dccp"
+    "sctp"
+    "rds"
+    "tipc"
+    "cramfs"
+    "freevxfs"
+    "hfs"
+    "hfsplus"
+    "jffs2"
+    "udf"
   ];
 }
