@@ -9,6 +9,7 @@
     ./flatpak.nix
     ./security.nix
     ./performance.nix
+    ./connectivity.nix
   ];
 
   # ── Users ──────────────────────────────────────────────────────────────

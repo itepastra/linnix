@@ -61,17 +61,33 @@ in
   # Plasma global theme: light/dark switching. The values below are the
   # first-login defaults (dark); Plasma rewrites them when the theme switches.
   environment.etc."xdg/Kvantum/kvantum.kvconfig".text = "[General]\ntheme=Fluent\n";
-  environment.etc."xdg/kdeglobals".text = ''
-    [KDE]
-    LookAndFeelPackage=com.github.vinceliuice.Fluent-dark
-    DefaultLightLookAndFeel=com.github.vinceliuice.Fluent-light
-    DefaultDarkLookAndFeel=com.github.vinceliuice.Fluent-dark
-    widgetStyle=kvantum-dark
-    [General]
-    ColorScheme=FluentDark
-    [Icons]
-    Theme=Fluent-dark
-  '';
+  # KDE reads the real colours from [Colors:*] groups in kdeglobals; naming
+  # ColorScheme alone is not enough (that gave light backgrounds with light
+  # text). Append the groups from the scheme file to the defaults.
+  environment.etc."xdg/kdeglobals".source =
+    pkgs.runCommand "kdeglobals"
+      {
+        defaults = ''
+          [KDE]
+          LookAndFeelPackage=com.github.vinceliuice.Fluent-dark
+          DefaultLightLookAndFeel=com.github.vinceliuice.Fluent-light
+          DefaultDarkLookAndFeel=com.github.vinceliuice.Fluent-dark
+          widgetStyle=kvantum-dark
+
+          [General]
+          ColorScheme=FluentDark
+
+          [Icons]
+          Theme=Fluent-dark
+
+        '';
+        passAsFile = [ "defaults" ];
+      }
+      ''
+        cat $defaultsPath > $out
+        awk '/^\[/{skip = ($0 == "[General]" || $0 == "[KDE]")} !skip' \
+          ${fluent-kde}/share/color-schemes/FluentDark.colors >> $out
+      '';
   # Plasma shell theme (panel, start menu, popups) comes from plasmarc
   environment.etc."xdg/plasmarc".text = ''
     [Theme]
