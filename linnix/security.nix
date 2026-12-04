@@ -36,10 +36,8 @@
     "net.ipv6.conf.default.accept_source_route" = 0;
   };
 
-  boot.kernelParams = [
-    "slab_nomerge"
+  boot.kernelParams = [    
     "init_on_alloc=1"
-    "init_on_free=1"
     "page_alloc.shuffle=1"
     "randomize_kstack_offset=on"
     "vsyscall=none"
