@@ -9,11 +9,16 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    mac-style-plymouth = {
+      url = "github:SergioRibera/s4rchiso-plymouth-theme";
+      flake = false;
+    };
     fluent-kde = {
       url = "github:vinceliuice/Fluent-kde";
       flake = false;
     };
   };
+
   outputs =
     { self, nixpkgs, ... }@inputs:
     {

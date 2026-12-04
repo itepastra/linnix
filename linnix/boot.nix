@@ -1,8 +1,19 @@
 {
+  pkgs,
+  inputs,
   ...
 }:
+let
+  mac-style-plymouth = pkgs.callPackage "${inputs.mac-style-plymouth}/package.nix" { };
+in
 {
   boot = {
+    plymouth = {
+      enable = true;
+      theme = "mac-style";
+      themePackages = [ mac-style-plymouth ];
+    };
+
     tmp.cleanOnBoot = true;
     consoleLogLevel = 0;
 

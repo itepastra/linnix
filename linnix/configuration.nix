@@ -7,8 +7,7 @@
 let
   fluent-kde = pkgs.callPackage ./fluent-kde.nix { src = inputs.fluent-kde; };
   chromeDesktop = "google-chrome.desktop";
-in
-{
+in {
   imports = [
     ./hardware-configuration.nix
     ./disk-config.nix
